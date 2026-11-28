@@ -1,5 +1,5 @@
 import { PiDiscordLogo, PiEnvelopeSimple, PiXLogo } from "react-icons/pi";
-import { discordProfileUrl, contactEmail, xProfileUrl } from "../contact.js";
+import { discordProfileUrl, contactEmail, xProfileUrl, ytJobsProfileUrl } from "../contact.js";
 
 export function ClosingSections({ copy }) {
   const year = new Date().getFullYear();
@@ -16,6 +16,7 @@ export function ClosingSections({ copy }) {
           <a href={discordProfileUrl} target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord"><PiDiscordLogo aria-hidden="true" /></a>
           <a href={`mailto:${contactEmail}`} aria-label={`Email: ${contactEmail}`} title={contactEmail}><PiEnvelopeSimple aria-hidden="true" /></a>
           <a href={xProfileUrl} target="_blank" rel="noopener noreferrer" aria-label="X — ViannaFX" title="X — ViannaFX"><PiXLogo aria-hidden="true" /></a>
+          <a className="contact-links__ytjobs" href={ytJobsProfileUrl} target="_blank" rel="noopener noreferrer" aria-label="YTJobs — ViannaFX" title="YTJobs — ViannaFX">YTJobs</a>
         </div>
       </div>
 

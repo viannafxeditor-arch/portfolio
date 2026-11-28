@@ -1083,3 +1083,6 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .video-details__jobs:hover { background: #ffffff15; color: #fff; }
 .video-details__jobs:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .video-details__jobs.is-pending { color: #c3beb0; }
+
+.contact-links { flex-wrap: wrap; }
+.contact-links a.contact-links__ytjobs { font-size: .85rem; font-weight: 600; letter-spacing: -.04em; }
