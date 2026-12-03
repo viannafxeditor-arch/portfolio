@@ -4,7 +4,7 @@ export async function videoDetailsResponse(key, fetcher = fetch) {
   if (!key) return Response.json({ error: "unavailable" }, { status: 503, headers });
   try {
     const url = new URL("https://www.googleapis.com/youtube/v3/videos");
-    url.search = new URLSearchParams({ part: "snippet,statistics,contentDetails", id: "rH3nU3F1oF8,GpLefsKpu-g", key });
+    url.search = new URLSearchParams({ part: "snippet,statistics,contentDetails", id: "rH3nU3F1oF8,GpLefsKpu-g,3BjPUsefQrU", key });
     const response = await fetcher(url, { signal: AbortSignal.timeout(8000) });
     if (!response.ok) throw new Error("Unavailable");
     const items = (await response.json()).items || [];

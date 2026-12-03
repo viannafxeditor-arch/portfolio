@@ -1601,5 +1601,21 @@
         "bytes": 27497084
       }
     ]
+  },
+  "/portfolio-media/lomedyside-intro-v1.mp4": {
+    "treatment": "lomedyside-intro-full-length",
+    "sourceFilename": "Intro.mp4",
+    "sourceDuration": 62.93,
+    "duration": 62.93,
+    "playbackRate": 1,
+    "variants": [
+      {
+        "src": "/portfolio-media/lomedyside-intro-v1.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 59.94,
+        "bytes": 34967676
+      }
+    ]
   }
 }

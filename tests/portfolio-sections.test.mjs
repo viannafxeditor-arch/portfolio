@@ -36,7 +36,7 @@ test("all languages feature the new Long-Form video, clients, and no Shorts or d
     assert.equal(homeProject.videoSrc, "/media/backgrounds/mugm-home-simplified-v1.mp4");
     assert.equal(workSections[0].projects[0].youtubeId, "rH3nU3F1oF8");
     assert.equal(workSections[0].projects[0].startSeconds, 0);
-    assert.deepEqual(workSections[0].projects.map(p => p.id), ["youtube-mugm-assassin", "youtube-tae-secret-base"]);
+    assert.deepEqual(workSections[0].projects.map(p => p.id), ["youtube-mugm-assassin", "youtube-tae-secret-base", "youtube-lomedyside-minecraft-ripoff"]);
     assert.ok(workSections[0].projects.every(p => p.format === "long-form"));
     assert.equal(workSections.length, 1);
     for (const copy of Object.values(siteCopy)) {
@@ -62,12 +62,17 @@ test("YouTube cards show the correct creator and confirmed YT Jobs verification 
   try {
     const { VideoDetails } = await vite.ssrLoadModule("/src/components/VideoDetails.jsx");
     const { workSections } = await vite.ssrLoadModule("/src/siteData.js");
-    const [mugm, tae] = workSections[0].projects;
+    const [mugm, tae, lomedyside] = workSections[0].projects;
     assert.equal(tae.youtubeId, "GpLefsKpu-g");
     assert.equal(tae.startSeconds, 0);
     assert.equal(tae.youtubeVerified, true);
     const card = project => renderToStaticMarkup(React.createElement(VideoDetails, {project,lang:"en",details:{id:project.youtubeId,creator:project.creator,title:project.title,views:12345}}));
     assert.match(card(mugm), /Work verified on YT Jobs/);
+    assert.equal(lomedyside.sequence, 3);
+    assert.equal(lomedyside.youtubeId, "3BjPUsefQrU");
+    assert.equal(lomedyside.startSeconds, 3);
+    assert.match(card(lomedyside), /LomedySide/);
+    assert.match(card(lomedyside), /Work verified on YT Jobs/);
     const taeHtml=card(tae);
     assert.match(taeHtml,/Tae/);assert.match(taeHtml,/Work verified on YT Jobs/);
     assert.doesNotMatch(taeHtml,/Mugm|verification pending/);

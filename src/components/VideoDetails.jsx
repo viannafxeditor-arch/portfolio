@@ -1,7 +1,5 @@
 import { PiSealCheckFill, PiEyeThin, PiCheckCircleFill, PiClock } from "react-icons/pi";
-import mugmAvatar from "../assets/clients/mugmv2.jpg";
-import taeAvatar from "../assets/clients/taejon.jpg";
-const avatars = { MugmV2: mugmAvatar, Taejon: taeAvatar };
+import { clients } from "../clients.js";
 const jobsProfile = "https://ytjobs.co/talent/profile/636450";
 export function VideoDetails({ project, lang, details }) {
   if (!project.youtubeId || (details && details.id !== project.youtubeId)) return null;
@@ -11,7 +9,7 @@ export function VideoDetails({ project, lang, details }) {
   const jobsLabel = lang === "pt-BR" ? (pending ? "YT Jobs: verificação pendente" : "Trabalho verificado no YT Jobs") : lang === "es" ? (pending ? "YT Jobs: verificación pendiente" : "Trabajo verificado en YT Jobs") : (pending ? "YT Jobs: verification pending" : "Work verified on YT Jobs");
   const views = details?.views == null ? "—" : new Intl.NumberFormat(lang, { notation: "compact", maximumFractionDigits: 1 }).format(details.views);
   return <div className="video-details" key={project.id} aria-live="polite">
-    <img className="video-details__avatar" src={avatars[project.creatorHandle]} alt="" />
+    <img className="video-details__avatar" src={clients.find(client => client.handle === project.creatorHandle)?.avatar} alt="" />
     <div className="video-details__body">
       <h3>{details?.title || project.title}</h3>
       <div className="video-details__byline">
