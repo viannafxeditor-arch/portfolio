@@ -72,6 +72,9 @@ test("YouTube cards show the correct creator and confirmed YT Jobs verification 
     assert.equal(lomedyside.youtubeId, "3BjPUsefQrU");
     assert.equal(lomedyside.startSeconds, 3);
     assert.match(card(lomedyside), /LomedySide/);
+    for (const project of workSections[0].projects.filter(project => project.ytJobsStatus === "verified")) {
+      assert.match(card(project), /class="video-details__creator">[^<]+<svg\b[^>]*role="img"/, project.creator);
+    }
     assert.match(card(lomedyside), /Work verified on YT Jobs/);
     const taeHtml=card(tae);
     assert.match(taeHtml,/Tae/);assert.match(taeHtml,/Work verified on YT Jobs/);
