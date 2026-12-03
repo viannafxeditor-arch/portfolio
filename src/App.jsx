@@ -24,7 +24,7 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.lang = copy.lang;
-    document.title = cinematic ? "VIANNA — Cinematic" : `VIANNA — ${copy.hero.title}`;
+    document.title = cinematic ? "VIANNA — Cinematic" : `VIANNA | ${copy.hero.title}`;
     try { localStorage.setItem("vianna-language", language); } catch { /* Storage is optional. */ }
   }, [copy.lang, copy.hero.title, language, cinematic]);
 
