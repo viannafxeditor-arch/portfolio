@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from "react";
-import { PiPauseFill, PiPlayFill } from "react-icons/pi";
+import { useEffect, useRef } from "react";
 import { clients } from "../clients.js";
 import { useClientStats } from "../hooks/useClientStats.js";
 import "./clientsSection.css";
@@ -13,22 +12,7 @@ const labels = {
 export function ClientsSection({ lang }) {
   const ref = useRef(null);
   const viewport = useRef(null);
-  const [paused, setPaused] = useState(false);
-  const [interacting, setInteracting] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const [visible, setVisible] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
   useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReducedMotion(preference.matches);
-    update();
-    preference.addEventListener("change", update);
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
-    observer.observe(viewport.current);
-    return () => { observer.disconnect(); preference.removeEventListener("change", update); };
-  }, []);
-  useEffect(() => {
-    if (!visible || paused || interacting || focused || reducedMotion) return;
     const rail = viewport.current;
     const group = rail.firstElementChild;
     let previous, remainder = 0, frame;
@@ -42,7 +26,7 @@ export function ClientsSection({ lang }) {
     }
     frame = requestAnimationFrame(advance);
     return () => cancelAnimationFrame(frame);
-  }, [visible, paused, interacting, focused, reducedMotion]);
+  }, []);
   const stats = useClientStats(clients);
   const text = labels[lang] || labels.en;
   const formatter = new Intl.NumberFormat(lang, { notation: "compact", maximumFractionDigits: 2 });
@@ -59,27 +43,20 @@ export function ClientsSection({ lang }) {
         <h2 id="clients-title">{text.title}</h2>
         <p>{text.subtitle}</p>
       </header>
-      <div className="clients-carousel" ref={viewport}
-        onPointerEnter={event => { if (event.pointerType === "mouse") setInteracting(true); }}
-        onPointerDown={() => setInteracting(true)}
-        onPointerUp={event => { if (event.pointerType !== "mouse") setInteracting(false); }}
-        onPointerLeave={() => setInteracting(false)} onPointerCancel={() => setInteracting(false)}
-        onFocus={() => setFocused(true)} onBlur={event => setFocused(event.currentTarget.contains(event.relatedTarget))}>
-      {[false, true].map(duplicate => <ul className="clients-track" key={String(duplicate)} aria-hidden={duplicate || undefined}>
-        {stats.clients.map(client => <li key={client.handle}>
-          <a className="client-profile" href={`https://www.youtube.com/@${client.handle}`} tabIndex={duplicate ? -1 : undefined} target="_blank" rel="noopener noreferrer" aria-label={`${text.visit}: ${client.name}`}>
-            <div className="client-profile__portrait"><img src={client.avatar} alt="" width="180" height="180" loading="lazy" decoding="async" /></div>
-            <h3>{client.name}</h3>
-            <strong>{client.subscribers === null ? "—" : formatter.format(client.subscribers)}</strong>
-            <span className="client-profile__caption">{client.subscribers === null ? text.hidden : text.subscribers}</span>
-          </a>
-        </li>)}
-      </ul>)}
+      <div className="clients-fade">
+        <div className="clients-carousel" ref={viewport}>
+          {[false, true].map(duplicate => <ul className="clients-track" key={String(duplicate)} aria-hidden={duplicate || undefined}>
+            {stats.clients.map(client => <li key={client.handle}>
+              <a className="client-profile" href={`https://www.youtube.com/@${client.handle}`} tabIndex={duplicate ? -1 : undefined} target="_blank" rel="noopener noreferrer" aria-label={`${text.visit}: ${client.name}`}>
+                <div className="client-profile__portrait"><img src={client.avatar} alt="" width="180" height="180" loading="lazy" decoding="async" /></div>
+                <h3>{client.name}</h3>
+                <strong>{client.subscribers === null ? "—" : formatter.format(client.subscribers)}</strong>
+                <span className="client-profile__caption">{client.subscribers === null ? text.hidden : text.subscribers}</span>
+              </a>
+            </li>)}
+          </ul>)}
+        </div>
       </div>
-      <button className="clients-motion" type="button" onClick={() => setPaused(value => !value)}
-        aria-label={lang === "pt-BR" ? (paused ? "Retomar carrossel" : "Pausar carrossel") : lang === "es" ? (paused ? "Reanudar carrusel" : "Pausar carrusel") : (paused ? "Resume carousel" : "Pause carousel")}>
-        {paused ? <PiPlayFill aria-hidden="true" /> : <PiPauseFill aria-hidden="true" />}
-      </button>
       <p className="clients-section__updated" role="status">{stats.status === "loading" ? text.loading : <>{stats.status === "live" ? text.note : text.saved} <time dateTime={stats.checkedAt}>{date}</time></>}</p>
     </div>
   </section>;
