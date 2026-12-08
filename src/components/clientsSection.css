@@ -1,11 +1,10 @@
 .portfolio-scene.portfolio-scene--clients { background: #000; }
-.clients-section { min-height: 100dvh; display: grid; place-items: center; padding: clamp(7rem, 14vh, 10rem) var(--page-pad) 5rem; }
-.clients-section__content { width: min(100%, 78rem); text-align: center; opacity: var(--content-opacity, 1); }
+.clients-section { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: clamp(7rem, 14vh, 10rem) 0 5rem; }
+.clients-section__content { width: 100%; text-align: center; opacity: var(--content-opacity, 1); }
+.clients-section__heading, .clients-section__updated { padding-inline: var(--page-pad); }
 .clients-section__heading h2 { margin: 0; font-weight: 400; font-size: clamp(2rem, 4.1vw, 4rem); text-transform: uppercase; letter-spacing: .22em; line-height: 1.15; }
 .clients-section__heading p { margin: 1.2rem 0 0; color: #ffffff8c; font-size: clamp(.75rem, 1.1vw, .95rem); font-weight: 400; }
-.clients-section { grid-template-columns: minmax(0, 1fr); }
 .clients-fade {
-  width: min(100%, 70rem);
   margin: clamp(3rem, 8vh, 6rem) auto 0;
   --fade-width: clamp(1.75rem, 8%, 5.5rem);
   --edge-mask: linear-gradient(to right, transparent, black var(--fade-width), black calc(100% - var(--fade-width)), transparent);
@@ -14,7 +13,7 @@
 }
 .clients-carousel { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
 .clients-carousel::-webkit-scrollbar { display: none; }
-.clients-track { flex: none; display: flex; margin: 0; padding: .5rem 0; list-style: none; }
+.clients-track { flex: none; min-width: 100%; display: flex; justify-content: space-around; margin: 0; padding: .5rem 0; list-style: none; }
 .clients-track > li { width: clamp(9rem, 18vw, 14rem); }
 .client-profile { display: flex; flex-direction: column; align-items: center; padding: .5rem; border-radius: .6rem; }
 .client-profile__portrait { position: relative; width: clamp(6rem, 11vw, 10.5rem); aspect-ratio: 1; border-radius: 50%; padding: 5px; border: 1px solid #ffffff20; transition: border-color 220ms ease, transform 220ms ease; }
