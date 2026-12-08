@@ -4,6 +4,8 @@ import { PortfolioBackdrop } from "./PortfolioBackdrop.jsx";
 import { useSectionTransitions } from "../hooks/useSectionTransitions.js";
 import { ClosingSections } from "./ClosingSections.jsx";
 import { WorkSection } from "./WorkSection.jsx";
+import { ClientsSection } from "./ClientsSection.jsx";
+import { clientsPreviewEnabled } from "../clients.js";
 
 export function CinematicPage({ language, copy, paused, onPlay }) {
   const pageRef = useRef(null);
@@ -23,12 +25,13 @@ export function CinematicPage({ language, copy, paused, onPlay }) {
     { id: "games", project: backgrounds.games.project },
   ];
   return <div ref={pageRef} className="portfolio-page cinematic-page">
-    <PortfolioBackdrop scenes={scenes} paused={paused} />
+    <PortfolioBackdrop scenes={scenes} paused={paused} clients={clientsPreviewEnabled} />
     <section id="home" className="hero" aria-label={copy.accessibility.introduction}>
       <div className="edge-shade" aria-hidden="true" />
       <h1 className="hero-title" aria-label="Cinematic" tabIndex={-1}>Cinematic</h1>
     </section>
     <WorkSection section={section} copy={sectionCopy} cinemaOpen={paused} onPlay={onPlay} onBackgroundChange={updateBackground} />
+    {clientsPreviewEnabled && <ClientsSection lang={copy.lang} />}
     <ClosingSections copy={copy} />
   </div>;
 }
