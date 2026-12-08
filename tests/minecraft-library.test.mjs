@@ -13,7 +13,10 @@ test('Cinematics contains only Minecraft, with 262 first in the carousel and tra
   assert.deepEqual(cinematicClips.slice(0,6).filter(c=>c.id!=='minecraft-clean-transitions').map(c=>c.sourceFilename), ['262.mp4','19.mp4','24.mp4','35.mp4','86.mp4']);
   assert.equal(cinematicClips[0].id, 'minecraft-new-262');
   assert.equal(cinematicClips[1].id, 'minecraft-clean-transitions');
-  assert.equal(cinematicHome.backgroundSrc, '/cinematic-media/minecraft/clean-transitions-bg.mp4');
+  const homeMedia = selectBackgroundMedia(cinematicHome.backgroundSrc);
+  assert.equal(homeMedia.src, cinematicClips[1].videoSrc);
+  assert.equal(homeMedia.playbackRate, 1);
+  assert.equal(homeMedia.excerpt, undefined);
   assert.deepEqual(cinematicClips.slice(6).map(c=>c.id), ['minecraft-1','minecraft-2','minecraft-3','minecraft-4']);
   for (const game of cinematicGames) assert.deepEqual(game.clips.map(c=>c.sequence),game.clips.map((_,i)=>i+1));
 });

@@ -1,4 +1,17 @@
 {
+  "/cinematic-media/minecraft/clean-transitions.mp4": {
+    "duration": 5.1,
+    "playbackRate": 1,
+    "variants": [
+      {
+        "src": "/cinematic-media/minecraft/clean-transitions.mp4",
+        "width": 1920,
+        "height": 800,
+        "fps": 60,
+        "bytes": 5620541
+      }
+    ]
+  },
   "/media/youtube-loop.mp4": {
     "treatment": "cinematic-detail-v2",
     "sourceBytes": 1406166199,
