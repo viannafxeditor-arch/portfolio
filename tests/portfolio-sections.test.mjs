@@ -44,7 +44,7 @@ test("all languages feature the new Long-Form video, clients, and no Shorts or d
       assert.deepEqual([...html.matchAll(/<section[^>]* id="([^"]+)"/g)].map(m => m[1]), ["home", "youtube", "clients"]);
       const clientsHtml = html.match(/<section[^>]* id="clients"[\s\S]*?<\/section>/)?.[0] || "";
       const track = clientsHtml.match(/<ul class="clients-track">([\s\S]*?)<\/ul>/)[1];
-      assert.deepEqual([...track.matchAll(/href="https:\/\/www.youtube.com\/@([^"]+)"/g)].map(m => m[1]), ["MugmV2", "Taejon", "Lomedy", "LomedySide", "FR3shlol", "ZurIuxe", "luckw"]);
+      assert.deepEqual([...track.matchAll(/href="https:\/\/www.youtube.com\/@([^"]+)"/g)].map(m => m[1]), ["MugmV2", "Taejon", "Lomedy", "LomedySide", "FR3shlol", "ZurIuxe", "luckw", "Minotaurmc"]);
       assert.equal((html.match(/<h2[^>]*>YouTube<\/h2>/g) || []).length, 1);
       assert.match(html, /id="youtube-format"[^>]*>LONG-FORM/);
       assert.doesNotMatch(html, /documentary|format-selector|youtube-shorts|short-ring|>SHORTS</i);

@@ -8,7 +8,7 @@ import worker from "../worker/clients.js";
 const payload = () => ({ items: [...clientChannels].reverse().map((client, index) => ({ id: client.channelId, statistics: { subscriberCount: String(100000 + index), hiddenSubscriberCount: false } })) });
 
 test("All client channels are requested, together, freshly on each visit", async () => {
-  assert.deepEqual(clientChannels.map(client => client.handle), ["MugmV2", "Taejon", "Lomedy", "LomedySide", "FR3shlol", "ZurIuxe", "luckw"]);
+  assert.deepEqual(clientChannels.map(client => client.handle), ["MugmV2", "Taejon", "Lomedy", "LomedySide", "FR3shlol", "ZurIuxe", "luckw", "Minotaurmc"]);
   let calls = 0;
   const fetcher = async (url, options) => {
     calls++;
