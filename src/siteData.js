@@ -40,6 +40,18 @@ export const workSections = [
         format: "long-form",
       },
       {
+        id: "youtube-mino-orbital-railgun",
+        youtubeId: "Uo6FAdHtab4",
+        startSeconds: 23,
+        title: "I Created the Orbital Railgun",
+        creator: "Mino",
+        creatorHandle: "Minotaurmc",
+        ytJobsStatus: "pending",
+        thumb: "https://i.ytimg.com/vi/Uo6FAdHtab4/maxresdefault.jpg",
+        poster: "https://i.ytimg.com/vi/Uo6FAdHtab4/maxresdefault.jpg",
+        format: "long-form",
+      },
+      {
         id: "youtube-lomedyside-minecraft-ripoff",
         youtubeId: "3BjPUsefQrU",
         startSeconds: 3,

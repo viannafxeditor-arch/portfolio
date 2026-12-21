@@ -85,9 +85,7 @@ export function YouTubeBackground({ id, project, paused }) {
     observer.observe(section);
     return () => { observer.disconnect(); motion.removeEventListener("change", update); };
   }, [id]);
-  return <div data-scene={id} className="portfolio-scene portfolio-scene--youtube">
-    {visible && !reduced
-      ? <YouTubeVideo project={project} background active={!paused} />
-      : <img src={project.poster} alt="" />}
-  </div>;
+  return visible && !reduced
+    ? <YouTubeVideo project={project} background active={!paused} />
+    : <img src={project.poster} alt="" />;
 }

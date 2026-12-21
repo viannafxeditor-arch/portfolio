@@ -12,22 +12,26 @@ function CinematicScene({ id, project, paused, onEnded }) {
   </div>;
 }
 
-function Scene({ id, project, paused, shorts }) {
+function LocalPreview({ id, project, paused }) {
   const sectionRef = useRef(null);
   const videoRef = useRef(null);
   useLayoutEffect(() => { sectionRef.current = document.getElementById(id); }, [id]);
   const baked = usePreviewVideo(sectionRef, videoRef, project, paused, undefined, false, .01);
-  return <div data-scene={id} className={`portfolio-scene${shorts ? " portfolio-scene--shorts" : ""}`}>
-    <video {...videoPresentationProps} ref={videoRef} className={baked ? "is-baked-preview" : ""}
-      poster={project.backgroundPoster || project.poster} loop muted playsInline preload="none" />
+  return <video {...videoPresentationProps} ref={videoRef} className={baked ? "is-baked-preview" : ""}
+    poster={project.backgroundPoster || project.poster} loop muted playsInline preload="none" />;
+}
+
+// Scroll transitions keep a reference to this layer across preview changes.
+function Scene({ shorts, ...props }) {
+  const embedded = props.project.youtubeId && !props.project.backgroundSrc;
+  return <div data-scene={props.id} className={`portfolio-scene${shorts ? " portfolio-scene--shorts" : ""}`}>
+    {embedded ? <YouTubeBackground {...props} /> : <LocalPreview {...props} />}
   </div>;
 }
 
 export function PortfolioBackdrop({ scenes, paused, clients = false }) {
   return <div className="portfolio-backdrop" aria-hidden="true">
-    {scenes.map(scene => scene.project?.youtubeId && !scene.project.backgroundSrc
-      ? <YouTubeBackground key={scene.id} {...scene} paused={paused} />
-      : scene.cinematic
+    {scenes.map(scene => scene.cinematic
       ? <CinematicScene key={scene.id} {...scene} paused={paused} />
       : <Scene key={scene.id} {...scene} paused={paused} />)}
     {clients && <div data-scene="clients" className="portfolio-scene portfolio-scene--clients" />}

@@ -7,10 +7,12 @@ export function VideoDetails({ project, lang, details }) {
   const verified = lang === "en" ? "Verified on YouTube" : lang === "es" ? "Verificado en YouTube" : "Verificado no YouTube";
   const pending = project.ytJobsStatus === "pending";
   const jobsLabel = lang === "pt-BR" ? (pending ? "YT Jobs: verificação pendente" : "Trabalho verificado no YT Jobs") : lang === "es" ? (pending ? "YT Jobs: verificación pendiente" : "Trabajo verificado en YT Jobs") : (pending ? "YT Jobs: verification pending" : "Work verified on YT Jobs");
-  const creatorBadgeLabel = project.youtubeVerified ? verified : project.ytJobsStatus === "verified" && jobsLabel;
+  const client = clients.find(client => client.handle === project.creatorHandle);
+  const clientLabel = lang === "en" ? "Portfolio client" : lang === "es" ? "Cliente del portafolio" : "Cliente do portfólio";
+  const creatorBadgeLabel = project.youtubeVerified ? verified : project.ytJobsStatus === "verified" ? jobsLabel : client && clientLabel;
   const views = details?.views == null ? "—" : new Intl.NumberFormat(lang, { notation: "compact", maximumFractionDigits: 1 }).format(details.views);
   return <div className="video-details" key={project.id} aria-live="polite">
-    <img className="video-details__avatar" src={clients.find(client => client.handle === project.creatorHandle)?.avatar} alt="" />
+    <img className="video-details__avatar" src={client?.avatar} alt="" />
     <div className="video-details__body">
       <h3>{details?.title || project.title}</h3>
       <div className="video-details__byline">
