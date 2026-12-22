@@ -74,8 +74,8 @@ test("YouTube cards show the correct creator and confirmed YT Jobs verification 
     assert.equal(mino.startSeconds, 23);
     assert.equal(mino.creatorHandle, "Minotaurmc");
     assert.match(card(mino), /Mino<svg\b[^>]*role="img"/);
-    assert.match(card(mino), /YT Jobs: verification pending/);
-    assert.doesNotMatch(card(mino), /Work verified on YT Jobs|Verified on YouTube/);
+    assert.match(card(mino), /class="video-details__jobs"[^>]*aria-label="Work verified on YT Jobs"/);
+    assert.doesNotMatch(card(mino), /pending|Verified on YouTube/i);
     assert.equal(lomedyside.sequence, 4);
     assert.equal(lomedyside.youtubeId, "3BjPUsefQrU");
     assert.equal(lomedyside.startSeconds, 3);

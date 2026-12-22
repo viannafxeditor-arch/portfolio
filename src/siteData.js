@@ -46,7 +46,7 @@ export const workSections = [
         title: "I Created the Orbital Railgun",
         creator: "Mino",
         creatorHandle: "Minotaurmc",
-        ytJobsStatus: "pending",
+        ytJobsStatus: "verified",
         thumb: "https://i.ytimg.com/vi/Uo6FAdHtab4/maxresdefault.jpg",
         poster: "https://i.ytimg.com/vi/Uo6FAdHtab4/maxresdefault.jpg",
         format: "long-form",
