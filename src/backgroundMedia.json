@@ -1615,6 +1615,24 @@
       }
     ]
   },
+  "/portfolio-media/mino-intro-v1.mp4": {
+    "treatment": "mino-intro-first-minute",
+    "sourceFilename": "EDIT BLOCK.mp4",
+    "sourceBytes": 9436037251,
+    "sourceDuration": 1985.02,
+    "sourceStart": 0,
+    "duration": 60,
+    "playbackRate": 1,
+    "variants": [
+      {
+        "src": "/portfolio-media/mino-intro-v1.mp4",
+        "width": 1920,
+        "height": 1080,
+        "fps": 59.94,
+        "bytes": 41779236
+      }
+    ]
+  },
   "/portfolio-media/lomedyside-intro-v1.mp4": {
     "treatment": "lomedyside-intro-full-length",
     "sourceFilename": "Intro.mp4",

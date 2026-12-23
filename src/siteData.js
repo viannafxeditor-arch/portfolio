@@ -43,6 +43,8 @@ export const workSections = [
         id: "youtube-mino-orbital-railgun",
         youtubeId: "Uo6FAdHtab4",
         startSeconds: 23,
+        backgroundSrc: "/portfolio-media/mino-intro-v1.mp4",
+        backgroundPoster: "/portfolio-media/mino-intro-v1.jpg",
         title: "I Created the Orbital Railgun",
         creator: "Mino",
         creatorHandle: "Minotaurmc",

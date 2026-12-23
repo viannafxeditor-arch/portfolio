@@ -74,3 +74,20 @@ test("Tae alone uses the uploaded INTRO while clicking retains YouTube playback"
   assert.equal(player.playerVars.start, 0);
   assert.equal(player.playerVars.controls, 1);
 });
+
+test("Mino alone previews the first minute of EDIT BLOCK at native speed and opens the full YouTube video", () => {
+  const projects = workSections[0].projects;
+  const mino = projects[2];
+  assert.equal(mino.backgroundSrc, "/portfolio-media/mino-intro-v1.mp4");
+  assert.equal(mino.backgroundPoster, "/portfolio-media/mino-intro-v1.jpg");
+  assert.deepEqual([homeProject, ...projects].filter(p => (p.backgroundSrc || p.videoSrc) === mino.backgroundSrc), [mino]);
+  const media = selectBackgroundMedia(mino.backgroundSrc);
+  assert.equal(media.src, mino.backgroundSrc);
+  assert.equal(media.playbackRate, 1);
+  assert.equal(media.excerpt, undefined);
+  assert.equal(backgrounds[media.src].duration, 60);
+  const player = youtubePlayerOptions(mino, false, "https://www.viannafx.media");
+  assert.equal(player.videoId, "Uo6FAdHtab4");
+  assert.equal(player.playerVars.start, 23);
+  assert.equal(player.playerVars.controls, 1);
+});
